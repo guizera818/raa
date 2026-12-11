@@ -395,7 +395,7 @@ footer{
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Garantía de 42 días</span>
       </div>
-      <p class="vagas" style="margin:14px auto 0">Quedan lugares en esta condición de lanzamiento</p>
+      <p class="vagas" style="margin:14px auto 0">Quedan <span class="js-vagas">12</span> lugares en esta condición de lanzamiento</p>
     </div>
     <div class="topo">
       <span class="etiqueta">Condición de lanzamiento</span>
@@ -567,7 +567,7 @@ footer{
       <h2>Mientras la raíz esté viva, hay solución</h2>
       <p class="sub">Ya tienes la llave: el cuadernito de la Bachan, el aceite, el ritmo y las doce noches. El único paso que falta es el tuyo.</p>
       <div class="cta-bloco" style="padding-top:0">
-        <p class="vagas">Valor de lanzamiento: lugares limitados</p>
+        <p class="vagas">Valor de lanzamiento: quedan <span class="js-vagas">12</span> lugares</p>
         <a href="#" class="cta js-checkout">
           Sí, quiero empezar hoy
           <small>US$14,90 · Garantía de 42 días</small>
@@ -614,9 +614,24 @@ const LEMBRAR_LIBERACAO = false;
     btn.href = CHECKOUT_URL;
   });
 
+  function iniciarContadorVagas() {
+    var spots = document.querySelectorAll('.js-vagas');
+    var atual = 12;
+    function atualizar(n) { spots.forEach(function (el) { el.textContent = n; }); }
+    atualizar(atual);
+    function agendar() {
+      var seg = Math.floor(Math.random() * 40) + 25;
+      setTimeout(function () {
+        if (atual > 5) { atual--; atualizar(atual); agendar(); }
+      }, seg * 1000);
+    }
+    agendar();
+  }
+
   function mostrar() {
     landing.style.display = 'block';
     requestAnimationFrame(function () { landing.classList.add('visivel'); });
+    iniciarContadorVagas();
     if (LEMBRAR_LIBERACAO) { try { localStorage.setItem(CHAVE, '1'); } catch (e) {} }
   }
 
