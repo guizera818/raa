@@ -195,11 +195,23 @@ body{
 }
 img{max-width:100%;display:block}
 
+/* ---------- Elementor container fix ---------- */
+.elementor-element-fa9a7ed > .e-con-inner{
+  flex-direction:column !important;
+  align-items:stretch !important;
+}
+.elementor-element-fa9a7ed .elementor-widget{
+  width:100% !important;
+  max-width:100% !important;
+}
+
 /* ---------- Landing page: oculta até o delay ---------- */
 #landing{
   display:none;
   opacity:0;transform:translateY(12px);
   transition:opacity .6s ease, transform .6s ease;
+  position:relative;
+  z-index:1;
 }
 #landing.visivel{opacity:1;transform:none}
 
