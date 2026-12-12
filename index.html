@@ -617,9 +617,9 @@ footer{
    CONFIGURAÇÕES — edite só aqui
    ========================================================= */
 
-// Tempo (em SEGUNDOS) até a landing page aparecer abaixo da VSL.
-// Exemplos: 13 * 60 = 13 minutos | 780 = 13 minutos | 90 = 1min30
-const delay = 16 * 60 + 47;
+// Tempo (em MILISSEGUNDOS) até a landing page aparecer abaixo da VSL.
+// 17m 54s 13ms
+const delayMs = (17 * 60 + 54) * 1000 + 13;
 
 // Link do checkout (todos os botões usam este link).
 const CHECKOUT_URL = "https://pay.hotmart.com/C108916491Y?checkoutMode=10";
@@ -681,7 +681,7 @@ const LEMBRAR_LIBERACAO = false;
   if (preview || jaLiberada) {
     mostrar();
   } else {
-    setTimeout(mostrar, delay * 1000);
+    setTimeout(mostrar, delayMs);
   }
 })();
 </script>
